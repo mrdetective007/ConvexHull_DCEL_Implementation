@@ -1,90 +1,22 @@
-# Convex Hull and DCEL Implementation
+# Convex decomposition of polygons
 
-Welcome to the Convex Hull and DCEL Implementation repository! This repository contains C++ code files for implementing the Convex Hull algorithm and the Doubly Connected Edge List (DCEL) data structure.
+C++ program that splits a simple polygon into convex polygons. It implements Algorithm 1 of Fernández, Cánovas and Pelegrín, "Algorithms for the decomposition of a polygon into convex polygons", EJOR 2000 ([doi:10.1016/S0377-2217(99)00033-8](https://doi.org/10.1016/S0377-2217(99)00033-8)), on a doubly connected edge list (DCEL), then merges neighbouring pieces where the result stays convex.
 
-## Table of Contents
+Despite the repository name, it does not compute a convex hull.
 
-- [Introduction](#introduction)
-- [Prerequisites](#prerequisites)
-- [Code Files](#code-files)
-- [Usage](#usage)
-- [Explanation of Code Files](#explanation-of-code-files)
-  - [ConvexHull.cpp](#convexhullcpp)
-  - [DCEL.cpp](#dcelcpp)
-- [Conclusion](#conclusion)
+Course project at BITS Pilani by Khushil Kataria, Rahil Amish Sanghavi, Jeet Shah and Luv Ghilothia.
 
-## Introduction
+![Decomposition of a 1,000-vertex polygon](Code/images/input-1000.png)
 
-This repository showcases the implementation of two fundamental concepts in computational geometry: the Convex Hull algorithm and the Doubly Connected Edge List (DCEL) data structure. The Convex Hull algorithm is used to find the convex hull of a set of points in a plane, while the DCEL data structure represents planar subdivisions.
-
-## Prerequisites
-
-To compile and run the C++ code files, you'll need:
-
-- C++ compiler (e.g., g++)
-- Basic knowledge of computational geometry and data structures
-
-## Code Files
-
-This repository contains the following C++ code files:
-
-- [ConvexHull.cpp](Code/ConvexHull.cpp): Implementation of the Convex Hull algorithm using the Graham's Scan technique.
-- [DCEL.cpp](Code/DCEL.cpp): Implementation of the Doubly Connected Edge List (DCEL) data structure.
-
-## Usage
-
-1. Clone the repository:
+## Run
 
 ```bash
-git clone https://github.com/mrdetective007/ConvexHull_DCEL_Implementation.git
+cd Code
+g++ -std=c++17 -O2 main.cpp -o main
+./main                     # reads input.txt, writes output.txt and merge.txt
+python3 visualization.py   # plots the result
 ```
 
-2. Navigate to the `Code` directory:
+`input.txt` holds the number of vertices, then one `x y` pair per line. `output.txt` has the pieces before merging and `merge.txt` the pieces after. `generator.py` makes random polygons.
 
-```bash
-cd ConvexHull_DCEL_Implementation/Code
-```
-
-3. Compile and run the C++ code:
-
-For Convex Hull:
-```bash
-g++ ConvexHull.cpp -o convex_hull
-./convex_hull
-```
-
-For DCEL:
-```bash
-g++ DCEL.cpp -o dcel
-./dcel
-```
-
-4. Follow the instructions in each code file to input the necessary data. The code will output the results of the Convex Hull algorithm or demonstrate the functionality of the DCEL.
-
-## Explanation of Code Files
-
-### ConvexHull.cpp
-
-The `ConvexHull.cpp` file implements the Convex Hull algorithm using the Graham's Scan technique. The algorithm proceeds as follows:
-
-1. Input a set of points in the plane.
-2. Find the point with the lowest y-coordinate (and the leftmost if tied) as the pivot.
-3. Sort the remaining points based on their polar angles with respect to the pivot.
-4. Initialize an empty stack to hold the convex hull points.
-5. Iterate through the sorted points and perform a series of left or right turns to build the convex hull.
-
-The code outputs the vertices of the convex hull in counterclockwise order.
-
-### DCEL.cpp
-
-The `DCEL.cpp` file implements the Doubly Connected Edge List (DCEL) data structure. The DCEL represents planar subdivisions, such as the result of the Convex Hull algorithm. It consists of several components:
-
-1. Vertex: Represents a vertex in the planar subdivision.
-2. Half-Edge: Represents an edge as two half-edges, each pointing in opposite directions.
-3. Face: Represents a face in the planar subdivision.
-
-The code demonstrates the functionalities of adding vertices, edges, and faces, as well as traversing the structure.
-
-## Conclusion
-
-The Convex Hull algorithm and the Doubly Connected Edge List (DCEL) data structure are foundational concepts in computational geometry. The provided code files showcase their implementations and applications in understanding geometric algorithms and data structures.
+The committed 3,200-vertex input gives 2,262 pieces before merging and 1,696 after. Run times for 5 to 5,000 vertices are in `Code/mainpage.h` (5,000 vertices: 6.7 s on average). The worst case is O(n³).
